@@ -6,7 +6,7 @@
 function doGet() {
   return HtmlService.createHtmlOutputFromFile('index')
     .setTitle('SGE Master - Gestión de Estacionamientos')
-    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.DEFAULT)
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
@@ -28,6 +28,11 @@ function getTargetSpreadsheet() {
  * Vincula una hoja por ID y verifica que tenga la pestaña 'Contratos'
  */
 function setLinkedSheetId(id) {
+  // Solo el dueño del script puede cambiar la hoja que se usa como base de datos.
+  const user = Session.getActiveUser().getEmail();
+  if (!user || user !== Session.getEffectiveUser().getEmail()) {
+    throw new Error('Solo el dueño de la aplicación puede cambiar la hoja.');
+  }
   try {
     const ss = SpreadsheetApp.openById(id);
     let sheet = ss.getSheetByName('Contratos');
@@ -107,7 +112,9 @@ function saveContractToSheet(contract) {
   const rowData = headers.map(header => {
     let val = contract[header];
     if (header === 'autos' && Array.isArray(val)) return val.join(', ');
-    return val !== undefined ? val : '';
+    if (val === undefined) return '';
+    // Evita que un texto como =IMPORTXML(...) se ejecute como fórmula en la hoja.
+    return typeof val === 'string' && /^[=+\-@]/.test(val) ? "'" + val : val;
   });
 
   if (contract.rowNumber) {
@@ -116,4 +123,38 @@ function saveContractToSheet(contract) {
     sheet.appendRow(rowData);
   }
   return { success: true };
+}
+
+/**
+ * Consulta a Gemini desde el servidor. La clave se guarda en
+ * Configuración del proyecto > Propiedades del script > GEMINI_API_KEY.
+ * Solo envía número de contrato, precio y estados: ni nombres, ni RUT, ni teléfonos.
+ */
+function askAssistant(messages) {
+  const props = PropertiesService.getScriptProperties();
+  const key = props.getProperty('GEMINI_API_KEY');
+  if (!key) throw new Error('Falta GEMINI_API_KEY en las propiedades del script.');
+  const model = props.getProperty('GEMINI_MODEL') || 'gemini-3-pro-preview';
+
+  const contracts = getContractsFromSheet().map(c => ({
+    contrato: c.contrato, precio: c.precio, estadoPago: c.estadoPago, statusServicio: c.statusServicio
+  }));
+  const contents = [{ role: 'user', parts: [{ text: 'CONTRATOS (JSON):\n' + JSON.stringify(contracts) }] }]
+    .concat(messages.slice(-12).map(m => ({
+      role: m.role === 'ai' ? 'model' : 'user', parts: [{ text: String(m.text).slice(0, 4000) }]
+    })));
+
+  const response = UrlFetchApp.fetch(
+    'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
+      method: 'post',
+      contentType: 'application/json',
+      headers: { 'x-goog-api-key': key },
+      payload: JSON.stringify({
+        systemInstruction: { parts: [{ text: 'Eres un asistente de gestión de morosidad de estacionamientos. Responde en español de Chile, breve y profesional.' }] },
+        contents: contents
+      })
+    });
+  const data = JSON.parse(response.getContentText());
+  const parts = data.candidates && data.candidates[0] && data.candidates[0].content.parts;
+  return parts ? parts.map(p => p.text || '').join('') : 'No pude procesar la solicitud.';
 }

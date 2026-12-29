@@ -1,20 +1,33 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# SGE Master — gestión de estacionamientos
 
-# Run and deploy your AI Studio app
+Prototipo para administrar contratos de estacionamiento usando una hoja de Google Sheets como base
+de datos. Partió como un proyecto de Google AI Studio (React, TypeScript y Vite).
 
-This contains everything you need to run your app locally.
+## Correr
 
-View your app in AI Studio: https://ai.studio/apps/drive/1K_mNvLy9rcbPYmKWJr7n7mNBaQlYy_TD
+```bash
+npm ci
+npm run dev
+```
 
-## Run Locally
+En local usa **datos inventados** de demostración. La hoja y el asistente solo funcionan publicados
+en Apps Script.
 
-**Prerequisites:**  Node.js
+## Qué funciona y qué no
 
+| Pantalla | Estado |
+|---|---|
+| Dashboard | Las cuatro cifras se calculan con los contratos. Los gráficos son de ejemplo. |
+| Contratos | Lista y busca. Crear, editar y borrar están pendientes. |
+| Base de datos | Vincula una hoja de Google Sheets (en Apps Script). |
+| Conciliación BCI | Maqueta con movimientos de ejemplo. |
+| Informes | Maqueta. |
+| Asistente IA | Consulta a Gemini desde `Code.gs`. Sin probar contra el servicio real. |
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Publicar en Apps Script
+
+`Code.gs` es el servidor. Falta automatizar un paso: Apps Script necesita la página en un solo
+archivo `index.html`, y la compilación actual genera el HTML y el JavaScript por separado.
+
+- Guarda la clave en *Propiedades del script* (`GEMINI_API_KEY`). No la pongas en el código.
+- Publica la aplicación con acceso **Solo yo** (o tu organización): maneja nombres y RUT.

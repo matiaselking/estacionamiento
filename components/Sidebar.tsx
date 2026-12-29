@@ -7,7 +7,6 @@ import {
   BarChart3, 
   BrainCircuit,
   Settings as SettingsIcon,
-  LogOut,
   ParkingCircle
 } from 'lucide-react';
 
@@ -68,10 +67,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange }) => {
         >
           <SettingsIcon size={20} />
           <span className="font-medium text-sm">Base de Datos</span>
-        </button>
-        <button className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-red-400 hover:bg-red-500/10 transition-colors">
-          <LogOut size={20} />
-          <span className="font-medium text-sm">Salir</span>
         </button>
       </div>
     </aside>

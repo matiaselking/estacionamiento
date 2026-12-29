@@ -63,7 +63,7 @@ export const Contracts: React.FC<ContractsProps> = ({ contracts, setContracts })
           >
             <RefreshCw size={20} className="text-slate-400" />
           </button>
-          <button className="flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-6 py-3 rounded-xl transition-all shadow-[0_4px_20px_rgba(16,185,129,0.3)]">
+          <button disabled title="Función pendiente" className="opacity-50 cursor-not-allowed flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-6 py-3 rounded-xl transition-all shadow-[0_4px_20px_rgba(16,185,129,0.3)]">
             <Plus size={20} />
             Nuevo Contrato
           </button>
@@ -130,13 +130,13 @@ export const Contracts: React.FC<ContractsProps> = ({ contracts, setContracts })
                   </td>
                   <td className="px-6 py-4 text-right">
                     <div className="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <button className="p-2 text-slate-400 hover:text-emerald-400 hover:bg-emerald-500/10 rounded-lg transition-all">
+                      <button disabled title="Función pendiente" className="opacity-50 cursor-not-allowed p-2 text-slate-400 hover:text-emerald-400 hover:bg-emerald-500/10 rounded-lg transition-all">
                         <FileEdit size={18} />
                       </button>
-                      <button className="p-2 text-slate-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-all">
+                      <button disabled title="Función pendiente" className="opacity-50 cursor-not-allowed p-2 text-slate-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-all">
                         <Trash2 size={18} />
                       </button>
-                      <button className="p-2 text-slate-400 hover:text-white hover:bg-slate-700 rounded-lg transition-all">
+                      <button disabled title="Función pendiente" className="opacity-50 cursor-not-allowed p-2 text-slate-400 hover:text-white hover:bg-slate-700 rounded-lg transition-all">
                         <MoreVertical size={18} />
                       </button>
                     </div>

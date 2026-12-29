@@ -6,8 +6,7 @@ import {
   CheckCircle, 
   AlertCircle, 
   ArrowRight,
-  Info,
-  ExternalLink
+  Info
 } from 'lucide-react';
 import { Contract } from '../types';
 
@@ -29,7 +28,7 @@ export const BankRecon: React.FC<BankReconProps> = ({ contracts }) => {
     <div className="space-y-6 animate-in fade-in zoom-in duration-500">
       <header>
         <h2 className="text-3xl font-extrabold text-white">Conciliación Bancaria</h2>
-        <p className="text-slate-400">Automatiza la asignación de pagos desde tu cartola BCI (.xlsx).</p>
+        <p className="text-slate-400">Maqueta: todavía no lee cartolas. Los movimientos de abajo son de ejemplo.</p>
       </header>
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
@@ -47,7 +46,7 @@ export const BankRecon: React.FC<BankReconProps> = ({ contracts }) => {
             </div>
             <h3 className="font-bold text-lg mb-2">Cargar Cartola BCI</h3>
             <p className="text-slate-500 text-sm mb-6">Arrastra tu archivo .xlsx aquí o haz clic para buscar.</p>
-            <input type="file" className="hidden" id="file-upload" accept=".xlsx" />
+            <input type="file" className="hidden" id="file-upload" accept=".xlsx" disabled />
             <label 
               htmlFor="file-upload"
               className="bg-slate-100 text-slate-900 font-bold px-6 py-2.5 rounded-xl cursor-pointer hover:bg-white transition-colors"
@@ -64,9 +63,6 @@ export const BankRecon: React.FC<BankReconProps> = ({ contracts }) => {
                 <p className="text-blue-200/70 text-xs leading-relaxed">
                   El sistema analiza el monto, el nombre del ordenante y el comentario (glosa) para sugerir el contrato correspondiente.
                 </p>
-                <a href="#" className="inline-flex items-center gap-1 text-blue-400 text-xs font-bold hover:underline">
-                  Ver tutorial <ExternalLink size={12} />
-                </a>
               </div>
             </div>
           </div>
@@ -76,9 +72,9 @@ export const BankRecon: React.FC<BankReconProps> = ({ contracts }) => {
           <div className="p-6 border-b border-slate-800 flex justify-between items-center">
             <h3 className="font-bold text-xl flex items-center gap-2">
               <ArrowRightLeft className="text-emerald-400" size={20} />
-              Movimientos Pendientes
+              Movimientos Pendientes (ejemplo)
             </h3>
-            <button className="bg-emerald-500 text-slate-950 font-bold px-5 py-2 rounded-xl text-sm hover:bg-emerald-600 transition-all">
+            <button disabled title="Función pendiente" className="opacity-50 cursor-not-allowed bg-emerald-500 text-slate-950 font-bold px-5 py-2 rounded-xl text-sm hover:bg-emerald-600 transition-all">
               Aplicar Todo (OK)
             </button>
           </div>
@@ -126,7 +122,7 @@ export const BankRecon: React.FC<BankReconProps> = ({ contracts }) => {
                         <span className="text-sm italic">Sin coincidencia clara</span>
                       </div>
                     )}
-                    <button className="mt-2 text-xs font-bold text-slate-300 hover:text-white transition-colors text-left flex items-center gap-1">
+                    <button disabled title="Función pendiente" className="opacity-50 cursor-not-allowed mt-2 text-xs font-bold text-slate-300 hover:text-white transition-colors text-left flex items-center gap-1">
                       {tx.matchedWith ? 'Cambiar cliente' : 'Asignar manualmente'} <ArrowRight size={12} />
                     </button>
                   </div>

@@ -55,7 +55,7 @@ const App: React.FC = () => {
           {activeTab === 'contracts' && <Contracts contracts={contracts} setContracts={setContracts} />}
           {activeTab === 'bank' && <BankRecon contracts={contracts} />}
           {activeTab === 'reports' && <Reports contracts={contracts} />}
-          {activeTab === 'ai' && <DelinquencyAssistant contracts={contracts} />}
+          {activeTab === 'ai' && <DelinquencyAssistant />}
           {activeTab === 'settings' && <Settings />}
         </div>
       </main>

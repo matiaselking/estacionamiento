@@ -18,7 +18,7 @@ import {
   AreaChart,
   Area
 } from 'recharts';
-import { Contract, PaymentStatus } from '../types';
+import { Contract, ContractStatus, PaymentStatus } from '../types';
 
 const data = [
   { name: 'Ene', ingresos: 4500000, morosidad: 200000 },
@@ -51,8 +51,13 @@ interface DashboardProps {
 }
 
 export const Dashboard: React.FC<DashboardProps> = ({ contracts = [] }) => {
-  const activeContracts = contracts.length;
-  const delinquentCount = contracts.filter(c => c.estadoPago === PaymentStatus.MOROSO).length;
+  const sum = (list: Contract[]) => list.reduce((total, c) => total + (Number(c.precio) || 0), 0);
+  const active = contracts.filter(c => c.statusServicio === ContractStatus.ACTIVO);
+  const overdue = contracts.filter(c => c.estadoPago === PaymentStatus.MOROSO);
+  const paidShare = active.length
+    ? Math.round((100 * active.filter(c => c.estadoPago === PaymentStatus.PAGADO).length) / active.length)
+    : 0;
+  const clp = (n: number) => `$${n.toLocaleString('es-CL')}`;
 
   return (
     <div className="space-y-10 animate-in fade-in slide-in-from-top-4 duration-700">
@@ -63,35 +68,32 @@ export const Dashboard: React.FC<DashboardProps> = ({ contracts = [] }) => {
         </div>
         <div className="flex items-center gap-3 bg-slate-900/50 border border-white/5 px-5 py-2.5 rounded-2xl text-sm font-bold shadow-inner">
           <CalendarDays size={18} className="text-emerald-400" />
-          <span className="text-slate-200">Julio 2025</span>
+          <span className="text-slate-200">{new Date().toLocaleDateString('es-CL', { month: 'long', year: 'numeric' })}</span>
         </div>
       </header>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <StatCard 
-          title="Ingresos del Mes" 
-          value="$6.2M" 
+          title="Cuotas mensuales activas" 
+          value={clp(sum(active))} 
           icon={TrendingUp} 
           color="bg-emerald-500" 
-          trend={12} 
         />
         <StatCard 
           title="Contratos Activos" 
-          value={activeContracts.toString()} 
+          value={active.length.toString()} 
           icon={Users} 
           color="bg-blue-500" 
-          trend={5} 
         />
         <StatCard 
           title="Monto en Mora" 
-          value={`$${(delinquentCount * 65000).toLocaleString()}`} 
+          value={clp(sum(overdue))} 
           icon={AlertTriangle} 
           color="bg-amber-500" 
-          trend={-2} 
         />
         <StatCard 
-          title="Tasa de Cobro" 
-          value="94%" 
+          title="Activos al día" 
+          value={`${paidShare}%`} 
           icon={CheckCircle2} 
           color="bg-purple-500" 
         />
@@ -101,7 +103,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ contracts = [] }) => {
         <div className="glass-panel rounded-3xl p-8 border-white/5">
           <h3 className="text-xl font-bold mb-8 flex items-center gap-3">
             <div className="w-1.5 h-6 bg-emerald-500 rounded-full"></div>
-            Tendencia de Ingresos
+            Tendencia de Ingresos (datos de ejemplo)
           </h3>
           <div className="h-[320px] w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -128,7 +130,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ contracts = [] }) => {
         <div className="glass-panel rounded-3xl p-8 border-white/5">
           <h3 className="text-xl font-bold mb-8 flex items-center gap-3 text-amber-100">
             <div className="w-1.5 h-6 bg-amber-500 rounded-full"></div>
-            Clientes Morosos
+            Morosidad (datos de ejemplo)
           </h3>
           <div className="h-[320px] w-full">
             <ResponsiveContainer width="100%" height="100%">

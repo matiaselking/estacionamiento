@@ -24,8 +24,8 @@ export const Reports: React.FC<ReportsProps> = ({ contracts }) => {
           <p className="text-slate-400">Analiza el rendimiento histórico y exporta datos contables.</p>
         </div>
         <div className="flex gap-2">
-           <button className="flex items-center gap-2 px-4 py-2.5 bg-slate-900 border border-slate-800 text-slate-200 rounded-xl hover:bg-slate-800 transition-all text-sm font-bold">
-            <Calendar size={18} /> Julio 2025
+           <button disabled title="Función pendiente" className="opacity-50 cursor-not-allowed flex items-center gap-2 px-4 py-2.5 bg-slate-900 border border-slate-800 text-slate-200 rounded-xl hover:bg-slate-800 transition-all text-sm font-bold">
+            <Calendar size={18} /> Período
           </button>
         </div>
       </header>
@@ -36,17 +36,17 @@ export const Reports: React.FC<ReportsProps> = ({ contracts }) => {
             <div className="bg-emerald-500/10 p-3 rounded-2xl text-emerald-400">
               <BarChart3 size={24} />
             </div>
-            <button className="text-slate-500 hover:text-slate-300">
+            <button disabled title="Función pendiente" className="opacity-50 cursor-not-allowed text-slate-500 hover:text-slate-300">
               <Printer size={20} />
             </button>
           </div>
           <h3 className="font-bold text-lg mb-2">Informe de Caja</h3>
           <p className="text-slate-400 text-sm mb-8">Resumen diario de ingresos mañana/tarde registrados manualmente.</p>
           <div className="mt-auto flex gap-2">
-            <button className="flex-1 py-2.5 bg-emerald-500 text-slate-950 font-bold rounded-xl text-xs hover:bg-emerald-400 transition-all">
+            <button disabled title="Función pendiente" className="opacity-50 cursor-not-allowed flex-1 py-2.5 bg-emerald-500 text-slate-950 font-bold rounded-xl text-xs hover:bg-emerald-400 transition-all">
               Generar PDF
             </button>
-            <button className="px-4 bg-slate-800 text-slate-300 rounded-xl hover:bg-slate-700 transition-all">
+            <button disabled title="Función pendiente" className="opacity-50 cursor-not-allowed px-4 bg-slate-800 text-slate-300 rounded-xl hover:bg-slate-700 transition-all">
               <Download size={16} />
             </button>
           </div>
@@ -57,17 +57,17 @@ export const Reports: React.FC<ReportsProps> = ({ contracts }) => {
             <div className="bg-blue-500/10 p-3 rounded-2xl text-blue-400">
               <FileSpreadsheet size={24} />
             </div>
-            <button className="text-slate-500 hover:text-slate-300">
+            <button disabled title="Función pendiente" className="opacity-50 cursor-not-allowed text-slate-500 hover:text-slate-300">
               <Printer size={20} />
             </button>
           </div>
           <h3 className="font-bold text-lg mb-2">Maestro Completo</h3>
           <p className="text-slate-400 text-sm mb-8">Exportación total de la base de datos de contratos con historial de pagos.</p>
           <div className="mt-auto flex gap-2">
-            <button className="flex-1 py-2.5 bg-blue-500 text-white font-bold rounded-xl text-xs hover:bg-blue-400 transition-all">
+            <button disabled title="Función pendiente" className="opacity-50 cursor-not-allowed flex-1 py-2.5 bg-blue-500 text-white font-bold rounded-xl text-xs hover:bg-blue-400 transition-all">
               Exportar Excel
             </button>
-            <button className="px-4 bg-slate-800 text-slate-300 rounded-xl hover:bg-slate-700 transition-all">
+            <button disabled title="Función pendiente" className="opacity-50 cursor-not-allowed px-4 bg-slate-800 text-slate-300 rounded-xl hover:bg-slate-700 transition-all">
               <FileJson size={16} />
             </button>
           </div>
@@ -78,17 +78,17 @@ export const Reports: React.FC<ReportsProps> = ({ contracts }) => {
             <div className="bg-red-500/10 p-3 rounded-2xl text-red-400">
               <ShieldAlert size={24} />
             </div>
-            <button className="text-slate-500 hover:text-slate-300">
+            <button disabled title="Función pendiente" className="opacity-50 cursor-not-allowed text-slate-500 hover:text-slate-300">
               <Printer size={20} />
             </button>
           </div>
           <h3 className="font-bold text-lg mb-2">Ranking Morosidad</h3>
           <p className="text-slate-400 text-sm mb-8">Listado detallado de clientes con deudas pendientes ordenados por antigüedad.</p>
           <div className="mt-auto flex gap-2">
-            <button className="flex-1 py-2.5 bg-red-500 text-white font-bold rounded-xl text-xs hover:bg-red-400 transition-all">
+            <button disabled title="Función pendiente" className="opacity-50 cursor-not-allowed flex-1 py-2.5 bg-red-500 text-white font-bold rounded-xl text-xs hover:bg-red-400 transition-all">
               Generar Lista
             </button>
-            <button className="px-4 bg-slate-800 text-slate-300 rounded-xl hover:bg-slate-700 transition-all">
+            <button disabled title="Función pendiente" className="opacity-50 cursor-not-allowed px-4 bg-slate-800 text-slate-300 rounded-xl hover:bg-slate-700 transition-all">
               <Download size={16} />
             </button>
           </div>

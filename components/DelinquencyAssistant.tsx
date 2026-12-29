@@ -5,19 +5,12 @@ import {
   Send, 
   BrainCircuit, 
   Clock, 
-  History,
   MessageSquareQuote,
   ShieldAlert
 } from 'lucide-react';
-import { GoogleGenAI } from "@google/genai";
-import { Contract } from '../types';
+import { api } from '../api';
 
-// Fix: Add DelinquencyAssistantProps interface to accept contracts prop
-interface DelinquencyAssistantProps {
-  contracts: Contract[];
-}
-
-export const DelinquencyAssistant: React.FC<DelinquencyAssistantProps> = ({ contracts }) => {
+export const DelinquencyAssistant: React.FC = () => {
   const [prompt, setPrompt] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [messages, setMessages] = useState([
@@ -34,35 +27,11 @@ export const DelinquencyAssistant: React.FC<DelinquencyAssistantProps> = ({ cont
     setIsTyping(true);
     
     try {
-      // Create a new GoogleGenAI instance right before making an API call to ensure it always uses the most up-to-date API key
-      const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-      
-      const response = await ai.models.generateContent({
-        model: 'gemini-3-pro-preview',
-        contents: [
-          {
-            role: 'user',
-            parts: [{ text: `CONTEXTO DE CONTRATOS ACTUALES (JSON):\n${JSON.stringify(contracts)}` }]
-          },
-          ...messages.map(m => ({
-            role: m.role === 'ai' ? 'model' : 'user',
-            parts: [{ text: m.text }]
-          })),
-          {
-            role: 'user',
-            parts: [{ text: userText }]
-          }
-        ],
-        config: {
-          systemInstruction: "Eres un asistente experto en gestión de morosidad para el sistema SGE Master de estacionamientos. Tienes acceso a la lista completa de contratos. Ayuda al usuario a analizar deudas, encontrar patrones de morosidad, redactar correos de cobranza profesionales en español de Chile y sugerir planes de pago. Sé conciso y profesional.",
-          temperature: 0.7,
-        }
-      });
-
-      const aiText = response.text || 'Lo siento, no pude procesar tu solicitud.';
+      // La clave vive en el servidor (Apps Script), nunca en el navegador.
+      const aiText = await api.askAssistant([...messages, { role: 'user', text: userText }]);
       setMessages(prev => [...prev, { role: 'ai', text: aiText }]);
     } catch (error) {
-      console.error("Gemini Error:", error);
+      console.error('Asistente:', error);
       setMessages(prev => [...prev, { role: 'ai', text: 'Hubo un error al conectar con el asistente de IA. Inténtalo de nuevo.' }]);
     } finally {
       setIsTyping(false);
@@ -78,11 +47,6 @@ export const DelinquencyAssistant: React.FC<DelinquencyAssistantProps> = ({ cont
             Asistente IA
           </h2>
           <p className="text-slate-400">Análisis avanzado y gestión inteligente de cobranza.</p>
-        </div>
-        <div className="flex gap-2">
-           <button className="flex items-center gap-2 px-4 py-2 bg-slate-800 text-slate-200 rounded-xl hover:bg-slate-700 transition-all text-sm font-medium border border-slate-700">
-            <History size={18} /> Historial
-          </button>
         </div>
       </header>
 
@@ -131,7 +95,7 @@ export const DelinquencyAssistant: React.FC<DelinquencyAssistantProps> = ({ cont
               </button>
             </div>
             <div className="mt-2 text-[10px] text-slate-500 text-center uppercase font-bold tracking-widest">
-              Powered by Google Gemini 3 Pro
+              Usa Gemini desde el servidor
             </div>
           </div>
         </div>
@@ -146,8 +110,8 @@ export const DelinquencyAssistant: React.FC<DelinquencyAssistantProps> = ({ cont
               {[
                 "Analizar morosos del mes",
                 "Redactar recordatorio pago",
-                "Comparar ingresos vs 2024",
-                "Ver contratos por vencer"
+                "Resumir contratos por estado",
+                "Sugerir un plan de pago"
               ].map(suggest => (
                 <button 
                   key={suggest}
@@ -166,14 +130,11 @@ export const DelinquencyAssistant: React.FC<DelinquencyAssistantProps> = ({ cont
               <Clock size={32} className="text-emerald-400" />
             </div>
             <div>
-              <h4 className="font-bold text-emerald-100 mb-1">Cobranza Automática</h4>
+              <h4 className="font-bold text-emerald-100 mb-1">Cobranza Automática (pendiente)</h4>
               <p className="text-xs text-emerald-400/70 leading-relaxed">
-                El sistema programa avisos cada día 1, 5, 6 y 15 según el estado del cliente.
+                Idea: programar avisos según el estado de cada cliente. Todavía no está implementado.
               </p>
             </div>
-            <button className="w-full py-2 bg-emerald-500 text-slate-950 font-bold rounded-xl text-sm hover:bg-emerald-400 transition-all">
-              Configurar Reglas
-            </button>
           </div>
         </div>
       </div>

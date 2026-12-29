@@ -14,6 +14,7 @@ export const callServer = <T>(functionName: string, ...args: any[]): Promise<T> 
       
       // Datos de prueba para que no se vea "negro" o vacío
       const mockData: any = {
+        askAssistant: 'Modo de demostración: el asistente responde solo cuando la aplicación está publicada en Apps Script con una clave de Gemini.',
         getContractsFromSheet: [
           { indice: 1, contrato: '1001', nombreMostrar: 'Juan Pérez', rut: '12.345.678-9', precio: 65000, estadoPago: PaymentStatus.PAGADO, statusServicio: ContractStatus.ACTIVO, autos: ['ABCD-12'], rowNumber: 2 },
           { indice: 2, contrato: '1002', nombreMostrar: 'Empresa Logística S.A.', rut: '77.888.999-0', precio: 120000, estadoPago: PaymentStatus.MOROSO, statusServicio: ContractStatus.ACTIVO, autos: ['GGHH-44', 'KKLL-22'], rowNumber: 3 },
@@ -47,4 +48,5 @@ export const api = {
   saveContract: (contract: Partial<Contract>) => callServer<{success: boolean}>('saveContractToSheet', contract),
   connectSheet: (id: string) => callServer<{success: boolean, name?: string, rowCount?: number}>('setLinkedSheetId', id),
   getMetadata: () => callServer<SheetMetadata | null>('getSheetMetadata'),
+  askAssistant: (messages: { role: string; text: string }[]) => callServer<string>('askAssistant', messages),
 };
